@@ -1,0 +1,16 @@
+# Blueprint de Render: API con la base en memoria (perfil demo) en el plan gratuito.
+services:
+  - type: web
+    name: mesa-de-ayuda-api
+    runtime: docker
+    rootDir: api
+    plan: free
+    region: oregon
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://calabacyn.github.io
