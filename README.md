@@ -6,6 +6,20 @@ Proyecto de portfolio: chico a propósito, pero con las piezas de un sistema rea
 
 ![CI](https://github.com/Calabacyn/mesa-de-ayuda/actions/workflows/ci.yml/badge.svg)
 
+## Demo
+
+**[calabacyn.github.io/mesa-de-ayuda](https://calabacyn.github.io/mesa-de-ayuda/)** — se entra con un clic como usuaria o como agente, sin registrarse.
+
+> La API corre en el plan gratuito de Render: si estuvo un rato sin uso, el primer ingreso puede tardar hasta un minuto mientras el servidor despierta. La demo usa una base en memoria que vuelve a sus datos de ejemplo en cada arranque.
+
+| Cola de tickets (agente) |
+|---|
+| ![Cola de tickets con los plazos de cada pedido](docs/cola.jpg) |
+
+| Detalle del ticket | Tablero |
+|---|---|
+| ![Detalle con plazos, conversación, nota interna e historial](docs/detalle.jpg) | ![Tablero con indicadores y cumplimiento de plazos](docs/tablero.jpg) |
+
 ## Qué hace
 
 | Rol | Puede |
@@ -93,6 +107,11 @@ Sin Docker, la API también arranca con una base en memoria: `./mvnw spring-boot
 Al arrancar con la base vacía se cargan 4 usuarios y 30 tickets de ejemplo, con fechas relativas al momento de arranque para que siempre haya plazos en curso, en riesgo y vencidos.
 
 **Cuentas de prueba** (contraseña `demo1234`): `usuario@demo.com` (usuaria) y `agente@demo.com` (agente).
+
+## Despliegue
+
+- **Frontend:** GitHub Pages, publicado por GitHub Actions en cada cambio de `web/` (`.github/workflows/pages.yml`). La URL de la API se toma de la variable del repositorio `API_URL`.
+- **API:** Render, con la imagen de `api/Dockerfile` y el blueprint `render.yaml`. Usa el perfil `demo` (base H2 en memoria) y la clave `JWT_SECRET` la genera Render: no está en el código.
 
 ## Pruebas
 
