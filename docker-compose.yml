@@ -1,0 +1,21 @@
+# Base de datos para desarrollo local (puerto 3307 para no chocar con otro MySQL).
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mesa-de-ayuda-mysql
+    environment:
+      MYSQL_DATABASE: mesa_de_ayuda
+      MYSQL_USER: mesa
+      MYSQL_PASSWORD: mesa-local
+      MYSQL_ROOT_PASSWORD: mesa-local-root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mesa-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  mesa-data:

@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-esquema-inicial
+      author: lara
+      changes:
+        - createTable:
+            tableName: app_user
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true } }
+              - column: { name: name, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: email, type: VARCHAR(150), constraints: { nullable: false, unique: true } }
+              - column: { name: password_hash, type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: role, type: VARCHAR(20), constraints: { nullable: false } }
+        - createTable:
+            tableName: ticket
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true } }
+              - column: { name: title, type: VARCHAR(150), constraints: { nullable: false } }
+              - column: { name: description, type: VARCHAR(4000), constraints: { nullable: false } }
+              - column: { name: category, type: VARCHAR(20), constraints: { nullable: false } }
+              - column: { name: priority, type: VARCHAR(20), constraints: { nullable: false } }
+              - column: { name: status, type: VARCHAR(20), constraints: { nullable: false } }
+              - column: { name: requester_id, type: BIGINT, constraints: { nullable: false, foreignKeyName: fk_ticket_requester, references: app_user(id) } }
+              - column: { name: assignee_id, type: BIGINT, constraints: { foreignKeyName: fk_ticket_assignee, references: app_user(id) } }
+              - column: { name: created_at, type: DATETIME(6), constraints: { nullable: false } }
+              - column: { name: first_response_at, type: DATETIME(6) }
+              - column: { name: resolved_at, type: DATETIME(6) }
+              - column: { name: closed_at, type: DATETIME(6) }
+        - createIndex:
+            tableName: ticket
+            indexName: idx_ticket_status
+            columns:
+              - column: { name: status }
+        - createIndex:
+            tableName: ticket
+            indexName: idx_ticket_requester
+            columns:
+              - column: { name: requester_id }
+        - createTable:
+            tableName: ticket_comment
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true } }
+              - column: { name: ticket_id, type: BIGINT, constraints: { nullable: false, foreignKeyName: fk_comment_ticket, references: ticket(id) } }
+              - column: { name: author_id, type: BIGINT, constraints: { nullable: false, foreignKeyName: fk_comment_author, references: app_user(id) } }
+              - column: { name: body, type: VARCHAR(4000), constraints: { nullable: false } }
+              - column: { name: internal, type: BOOLEAN, constraints: { nullable: false } }
+              - column: { name: created_at, type: DATETIME(6), constraints: { nullable: false } }
+        - createTable:
+            tableName: ticket_event
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true } }
+              - column: { name: ticket_id, type: BIGINT, constraints: { nullable: false, foreignKeyName: fk_event_ticket, references: ticket(id) } }
+              - column: { name: actor_id, type: BIGINT, constraints: { nullable: false, foreignKeyName: fk_event_actor, references: app_user(id) } }
+              - column: { name: field, type: VARCHAR(30), constraints: { nullable: false } }
+              - column: { name: old_value, type: VARCHAR(100) }
+              - column: { name: new_value, type: VARCHAR(100) }
+              - column: { name: created_at, type: DATETIME(6), constraints: { nullable: false } }
